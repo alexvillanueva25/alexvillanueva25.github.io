@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Villanueva Portfolio</title>
+<meta name="description" content="Alex Villanueva: business and administrative professional in Falls Church, Virginia, working with AI and digital tools. Healthcare operations experience, certifications and contact details.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alex Villanueva | Portfolio">
+<meta property="og:description" content="Business & Administrative Professional · AI & Digital Technology · Creative Solutions">
+<meta property="og:image" content="https://alexvillanueva25.github.io/og.jpg">
+<meta property="og:url" content="https://alexvillanueva25.github.io/">
+<link rel="canonical" href="https://alexvillanueva25.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal site, calm, precise, quietly futuristic
+   IDEA   an orbital instrument: one core (the person) with four skill domains in orbit
+   PICTURE a tilted orbital system, rings per domain, skill nodes travelling slowly; later a true-scale career band
+   COLOUR white / deep graphite at night, ink, one cobalt signal, pale cobalt field
+   TYPE   Sora 500/600 display + Inter text
+   LAYOUT title across the top, orbit full width beneath with domain readouts; phone: title, orbit, readouts stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d14);--ink:light-dark(#0b0d14,#eef0f7);--mute:light-dark(#5b6072,#9aa0b4);--line:light-dark(#e4e6ee,#22263a);--acc:light-dark(#2b4bff,#8096ff);--field:light-dark(#eef1ff,#121733);--card:light-dark(#fafbff,#10131f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;font:600 16px Sora,sans-serif;text-decoration:none}
+.mark i{flex:none;width:36px;height:36px;border-radius:50%;background:#fff url(photo.webp) 50% 24%/190% no-repeat;border:1.5px solid var(--acc)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{color:var(--ink);background:var(--field)}
+.links a.on{color:var(--acc);background:var(--field)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hero{padding-bottom:0}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:1}
+.legal{margin:12px 0 0;font:500 15px Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:10px}
+.legal::before{content:"";width:22px;height:1.5px;background:var(--acc)}
+.role{font:500 clamp(17px,2vw,22px)/1.35 Sora,sans-serif;color:var(--mute);margin:18px 0 0;max-width:46ch}
+.role b{color:var(--acc);font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.loc{display:flex;flex-direction:column;gap:14px;justify-self:end;text-align:right}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);justify-content:flex-end}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--acc)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.fig{position:relative;height:clamp(340px,46vw,520px);margin-top:clamp(12px,2vw,24px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:500 14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+svg .sub{fill:var(--mute);font-size:13px}
+svg .core{font:600 15px Sora,sans-serif}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin var(--d,60s) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px clamp(12px,2vw,28px);border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:600 clamp(30px,4vw,44px)/1 Sora,sans-serif}
+.stats span{color:var(--mute);font-size:14px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px)}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;margin:0;max-width:62ch}
+.about p+p{color:var(--mute);font-size:16px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.field{background:var(--field)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.dom{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.dom .ring{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);display:grid;place-items:center;font:600 14px Sora,sans-serif;color:var(--acc);margin-bottom:18px}
+.dom h3{font-size:19px;margin-bottom:14px}
+.dom ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.dom li{font-size:15px;padding-left:18px;position:relative;line-height:1.4}
+.dom li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--acc)}
+.tl{margin-top:40px}
+.axis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.lane{position:relative;height:40px;margin-top:10px}
+.bar{position:absolute;top:0;height:40px;border-radius:999px;background:var(--field);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.now{background:var(--acc);color:#fff;border-color:var(--acc)}
+.jobs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}
+.job{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.6vw,32px);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,48px);align-items:start}
+.job ul{padding-top:2px}
+.job .when{font-size:14px;color:var(--acc);font-weight:600;white-space:nowrap}
+.job h3{font-size:20px;margin:8px 0 4px}
+.job .org{color:var(--mute);font-size:15px;margin:0 0 14px}
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.units span{font-size:13px;font-weight:500;background:var(--field);color:var(--acc);border-radius:999px;padding:4px 12px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--bg)}
+.panel h3{font-size:22px;margin-bottom:6px}
+.panel .tag{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:4px 12px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.edu{display:flex;flex-direction:column;align-items:flex-start;padding:24px}
+.edu h3{font-size:19px;margin:14px 0 6px}
+.cert{display:flex;flex-direction:column;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;color:inherit;font:inherit;cursor:zoom-in;transition:border-color .2s,transform .2s}
+.cert:hover{border-color:var(--acc);transform:translateY(-2px)}
+.cert .shot{aspect-ratio:16/11;background:light-dark(#f1f2f6,#1a1e2e);display:grid;place-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.cert img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 2px 10px rgb(0 0 0/.12)}
+.cert .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cert b{font:600 16px/1.3 Sora,sans-serif}
+.cert .meta>span{color:var(--mute);font-size:14px}
+.cert em{font-style:normal;color:var(--acc);font-size:13px;font-weight:600;margin-top:auto;padding-top:8px}
+.lb{position:fixed;inset:0;z-index:20;background:rgb(6 8 14/.86);display:none;place-items:center;padding:clamp(16px,4vw,48px)}
+.lb.on{display:grid}
+.lb figure{margin:0;max-width:min(1100px,100%);display:grid;gap:14px;justify-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 170px);border-radius:10px;background:#fff}
+.lb figcaption{color:#eef0f7;text-align:center;font-size:15px}
+.lb figcaption a{color:#a9b7ff}
+.lb .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255/.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.lb .nav{display:flex;gap:10px}
+.lb .nav button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgb(255 255 255/.3);background:transparent;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+.seal{flex:none;width:38px;height:38px;border-radius:50%;background:var(--field);display:grid;place-items:center;color:var(--acc);font:600 13px Sora,sans-serif}
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(34px,5vw,60px);max-width:16ch}
+.contact p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));max-width:52ch;margin:18px 0 28px}
+.contact .btn{background:var(--bg);color:var(--ink)}
+.contact .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.contact .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.reach{display:grid;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.reach .line{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);min-height:72px}
+.reach span{font-size:14px;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.reach a,.reach b{font:500 clamp(15px,1.45vw,18px) Sora,sans-serif;color:var(--bg);text-decoration:none;overflow-wrap:normal}
+.reach a:hover{text-decoration:underline;text-underline-offset:4px}
+.cp{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);font:500 14px Inter,sans-serif;cursor:pointer}
+.cp:hover{background:var(--bg);color:var(--ink)}
+@media(max-width:760px){.contact .row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.reach .line{grid-template-columns:minmax(0,1fr) auto}.reach span{grid-column:1/-1}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:980px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top,.sec-h,.job,.cols{grid-template-columns:minmax(0,1fr)}.loc{justify-self:start;text-align:left}.status,.cta{justify-content:flex-start}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:4px;padding-bottom:4px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-8px}.links::-webkit-scrollbar{display:none}.links a{flex:none}.tl{display:none}.reach .line{min-height:64px}}
+@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}.grid4{grid-template-columns:minmax(0,1fr)}.axis span:nth-child(even){visibility:hidden}.bar{font-size:13px;padding:0 10px}.fig{height:360px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>Alex Villanueva</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Alex Villanueva</h1>
+        <p class="legal">Kryztel Alexandra E. Villanueva</p>
+        <p class="role">Business &amp; Administrative Professional <b>·</b> AI &amp; Digital Technology <b>·</b> Creative Solutions</p>
+      </div>
+      <div class="loc">
+        <span class="status">Falls Church, Virginia</span>
+        <div class="cta">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="#experience">View experience</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="orbit" role="img" aria-label="Four skill domains orbiting a core of AI-enabled operations: Administrative and business operations, Technology and AI, Digital media and creative, Professional competencies"><svg id="osvg"></svg></div>
+    <div class="stats">
+      <div><b>5+</b><span>Years in customer service</span></div>
+      <div><b>3</b><span>Industries: healthcare, banking, admin</span></div>
+      <div><b>7</b><span>Certifications &amp; courses</span></div>
+      <div><b>30</b><span>Core skills across four domains</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band about" id="about">
+  <div class="wrap sec-h">
+    <h2>Practical operations, powered by modern tools</h2>
+    <div>
+      <p class="lede">Versatile and technology-driven professional with over five years of customer service experience and a diverse background in healthcare, banking, and administrative operations. Skilled in business support, digital productivity, artificial intelligence, data management, graphic design, video editing, and digital content creation.</p>
+      <p>Adept at leveraging modern technologies and AI-powered tools to streamline workflows, enhance productivity, and develop creative solutions. A highly adaptable and resourceful professional committed to continuous learning, innovation, and delivering high-quality results in dynamic work environments.</p>
+      <div class="chips"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Microsoft Office</span><span>Google Workspace</span><span>Canva</span><span>CapCut</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band field" id="expertise">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Core expertise</h2>
+      <p class="lede">Four domains that work together: steady operations at the centre, technology and AI to speed them up, creative skills to communicate them, and the professional habits that hold it all together.</p>
+    </div>
+    <div class="grid4" id="domains"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Experience</h2>
+      <p class="lede">Seven years of front-line service and healthcare operations, from high-volume transactions to patient flow and safety at Inova Fairfax Hospital.</p>
+    </div>
+    <div class="tl" aria-hidden="true">
+      <div class="axis" id="axis"></div>
+      <div id="lanes"></div>
+    </div>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band field" id="credentials">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Education &amp; certifications</h2>
+      <p class="lede">Credentials are issued under my full name, Kryztel Alexandra E. Villanueva. Formal business study in progress, backed by seven credentials in AI, bookkeeping, business law, marketing, project risk and mental health first aid. Select any certificate to view it in full.</p>
+    </div>
+    <div class="gal" id="certs">
+      <div class="panel edu">
+        <span class="seal">A.S.</span>
+        <h3>Northern Virginia Community College</h3>
+        <p style="margin:0;color:var(--mute)">Associate of Science in Business Administration</p>
+        <span class="tag">In progress</span>
+        <p style="margin:18px 0 0;font-size:15px"><b>Relevant coursework:</b> Accounting, Finance, Business Administration, and Business Communication.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap row">
+    <div>
+      <h2>Let's build something efficient together</h2>
+      <p>Open to administrative, operations and AI-enabled support roles in the Falls Church and Northern Virginia area, and remote.</p>
+    </div>
+    <div class="reach">
+      <div class="line"><span>Email</span><a href="mailto:alex.villanueva032526@gmail.com">alex.villanueva032526<wbr>@gmail.com</a><button class="cp" type="button" data-c="alex.villanueva032526@gmail.com" data-m="Email copied">Copy</button></div>
+      <div class="line"><span>Phone</span><a href="tel:+15713857858">(571) 385-7858</a><button class="cp" type="button" data-c="+1 571 385 7858" data-m="Phone number copied">Copy</button></div>
+      <div class="line"><span>LinkedIn</span><a href="https://www.linkedin.com/in/alexvillanueva25/" target="_blank" rel="noopener">linkedin.com/in/<wbr>alexvillanueva25</a><button class="cp" type="button" data-c="https://www.linkedin.com/in/alexvillanueva25/" data-m="LinkedIn link copied">Copy</button></div>
+      <div class="line"><span>Location</span><b>Falls Church, Virginia</b></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 Kryztel Alexandra E. “Alex” Villanueva</span><span><a href="https://www.linkedin.com/in/alexvillanueva25/" target="_blank" rel="noopener">LinkedIn</a> · Falls Church, Virginia</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+  <button class="x" id="lbx" type="button" aria-label="Close">×</button>
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption>
+    <div class="nav"><button id="lbp" type="button">Previous</button><button id="lbn" type="button">Next</button></div>
+  </figure>
+</div>
+
+<script>
+{
+const domains=[
+ {k:"Administrative & Business Operations",s:"OPS",items:["Administrative and Executive Support","Calendar and Schedule Management","Records & Information Management","Data Entry and Database Management","Customer Relationship Management","Transaction Handling and Financial Operations","Business Process and Workflow Optimization"]},
+ {k:"Technology & Artificial Intelligence",s:"AI",items:["AI Tools (ChatGPT, Claude, Gemini)","AI Prompt Engineering","AI-Assisted Research and Content Creation","Digital Productivity and Workflow Automation","Microsoft Office (Word, Excel, PowerPoint, Outlook)","Google Workspace (Docs, Sheets, Drive, Calendar)","Data Analysis and Reporting","Software and Technology Adaptability"]},
+ {k:"Digital Media & Creative",s:"DM",items:["Graphic Design and Visual Content (Canva)","Video Editing and Production (CapCut)","AI-Assisted Image and Video Generation","Social Media Management","Digital Marketing and Content Strategy","Search Engine Optimization (SEO)","Copywriting and Content Editing","Branding and Visual Communication"]},
+ {k:"Professional Competencies",s:"PRO",items:["Critical Thinking and Problem-Solving","Adaptability and Continuous Learning","Strategic and Analytical Thinking","Time Management and Prioritization","Written and Verbal Communication","Independent and Collaborative Work","Confidentiality and Professional Integrity"]}
+];
+const jobs=[
+ {t:"Security Officer",o:"Inova Fairfax Hospital",w:"Present · Part-time",s:2026.0,e:2026.95,now:true,b:["Oversee access control, credential verification, and visitor documentation.","Respond to incidents and emergencies with professionalism and sound judgment.","Coordinate with hospital personnel and emergency responders to maintain a safe environment."]},
+ {t:"Medical Support Specialist",o:"Inova Fairfax Hospital",w:"Feb 2022 – Jan 2026",s:2022.08,e:2026.0,u:["Intensive Care Unit (ICU)","Psychiatric Unit","Neuroscience Unit"],b:["Provided comprehensive administrative and operational support across critical care, behavioral health, and neuroscience departments.","Coordinated patient admissions, transfers, and discharges while ensuring accurate and timely documentation.","Maintained electronic medical records, patient information, unit reports, and administrative documentation.","Facilitated communication between physicians, nurses, multidisciplinary healthcare teams, patients, and families.","Supported daily clinical workflows in fast-paced and high-acuity healthcare environments.","Maintained patient confidentiality and compliance with HIPAA regulations.","Demonstrated adaptability, sound judgment, and effective multitasking across diverse clinical specialties."]},
+ {t:"Customer Service Representative",sh:"Customer Service",o:"Morrison Healthcare",w:"Jul 2020 – Feb 2022",s:2020.5,e:2022.08,b:["Delivered professional customer service through telephone and in-person interactions.","Coordinated patient dietary requirements with clinical personnel.","Maintained accurate patient information and service records."]},
+ {t:"Cashier",o:"Arby's & McDonald's",w:"Aug 2019 – Jul 2021",s:2019.58,e:2021.5,b:["Processed financial transactions accurately and efficiently.","Addressed customer inquiries and provided service in high-volume environments."]}
+];
+const certs=[
+ {f:"google-ai",t:"Google AI Essentials",i:"Google · Coursera specialization, 5 courses",d:"Oct 2026",v:"https://coursera.org/verify/specialization/CN8RV3YOZBWF"},
+ {f:"risk",t:"Risk Analysis for Project Management",i:"UP Open University · 16 hours",d:"Nov 2026"},
+ {f:"marketing",t:"Fundamentals of Marketing",i:"UP Open University · 16 hours",d:"Aug 2026"},
+ {f:"odel",t:"Technology in Open Distance eLearning",i:"UP Open University · 16 hours",d:"Aug 2026"},
+ {f:"bookkeeper",t:"National Certified Bookkeeper",i:"152nd batch",d:"Certified"},
+ {f:"paralegal",t:"Certified Business Law Paralegal",i:"7th batch · Philippines",d:"Certified"},
+ {f:"mhfa",t:"Mental Health First Aid",i:"MHFA USA · National Council for Mental Wellbeing",d:"Certified"}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+document.getElementById("domains").innerHTML=domains.map((d,i)=>`<article class="dom"><div class="ring">${esc(d.s)}</div><h3>${esc(d.k)}</h3><ul>${d.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div><span class="when">${esc(j.w)}</span><h3>${esc(j.t)}</h3><p class="org">${esc(j.o)}</p>${j.u?`<div class="units">${j.u.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+document.getElementById("certs").insertAdjacentHTML("beforeend",certs.map((c,n)=>`<button class="cert" type="button" data-n="${n}" aria-label="View certificate: ${esc(c.t)}"><span class="shot"><img src="certs/${c.f}.jpg" alt="" loading="lazy"></span><span class="meta"><b>${esc(c.t)}</b><span>${esc(c.i)}</span><em>${esc(c.d)}</em></span></button>`).join(""));
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
+let cur=0,last=null;
+const open=n=>{cur=(n+certs.length)%certs.length;const c=certs[cur];lbi.src=`certs/${c.f}.jpg`;lbi.alt=c.t+" certificate";lbc.innerHTML=`<b>${esc(c.t)}</b> · ${esc(c.i)} · ${esc(c.d)}${c.v?` · <a href="${esc(c.v)}" target="_blank" rel="noopener">Verify on Coursera</a>`:""}`;lb.classList.add("on");document.body.style.overflow="hidden";document.getElementById("lbx").focus()};
+const close=()=>{lb.classList.remove("on");document.body.style.overflow="";last&&last.focus()};
+document.getElementById("certs").addEventListener("click",e=>{const b=e.target.closest(".cert");if(b){last=b;open(+b.dataset.n)}});
+document.getElementById("lbx").addEventListener("click",close);
+document.getElementById("lbp").addEventListener("click",()=>open(cur-1));
+document.getElementById("lbn").addEventListener("click",()=>open(cur+1));
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
+
+const y0=2019,y1=2027;
+document.getElementById("axis").innerHTML=Array.from({length:y1-y0},(_,i)=>`<span>${y0+i}</span>`).join("");
+const pct=v=>((v-y0)/(y1-y0)*100);
+document.getElementById("lanes").innerHTML=[...jobs].reverse().map(j=>`<div class="lane"><div class="bar${j.now?" now":""}" style="left:${pct(j.s)}%;width:${pct(j.e)-pct(j.s)}%" title="${esc(j.t+" · "+j.w)}">${esc(j.sh||j.t)}</div></div>`).join("");
+
+const svg=document.getElementById("osvg");
+const NS="http://www.w3.org/2000/svg";
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const narrow=W<820;
+  const cx=narrow?W/2:(W-310)/2,cy=H*0.52;
+  const maxR=narrow?W*0.46:Math.min((W-310)/2-24,H*1.25);
+  const tilt=narrow?0.5:0.36;
+  const radii=[0.34,0.56,0.78,1].map(f=>f*maxR);
+  const durs=[48,70,95,130];
+  let out=`<defs><radialGradient id="glow"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient></defs>`;
+  out+=`<circle cx="${cx}" cy="${cy}" r="${maxR*0.38}" fill="url(#glow)"/>`;
+  radii.forEach((r,i)=>{
+    const n=domains[i].items.length;
+    let dots="";
+    for(let k=0;k<n;k++){const a=k/n*Math.PI*2+i*0.7;const big=k===0;dots+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${big?7:4}" fill="${big?"var(--acc)":"var(--bg)"}" stroke="var(--acc)" stroke-width="${big?0:1.6}"/>`}
+    out+=`<g transform="translate(${cx} ${cy}) scale(1 ${tilt})"><circle r="${r}" fill="none" stroke="var(--line)" stroke-width="${1.4/tilt*0.7}"/><g class="spin" style="--d:${durs[i]}s${i%2?";animation-direction:reverse":""}"><circle r="${r}" fill="none" stroke="none"/>${dots}</g></g>`;
+  });
+  const cr=Math.max(44,Math.min(78,maxR*0.2));
+  out+=`<clipPath id="face"><circle cx="${cx}" cy="${cy}" r="${cr}"/></clipPath>`;
+  out+=`<circle cx="${cx}" cy="${cy}" r="${cr*1.22}" fill="none" stroke="var(--acc)" stroke-opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${cr+4}" fill="var(--acc)"/>`;
+  out+=`<image href="photo.webp" x="${cx-cr*1.15}" y="${cy-cr*0.95}" width="${cr*2.3}" height="${cr*2.3}" clip-path="url(#face)" preserveAspectRatio="xMidYMin slice"/>`;
+  out+=`<text class="core" x="${cx}" y="${cy+cr*1.22+24}" text-anchor="middle">AI-enabled operations</text>`;
+  if(!narrow){
+    const lx=W-290;
+    const gap=Math.min(76,(H-40)/4), top=cy-gap*1.5;
+    radii.forEach((r,i)=>{
+      const tag=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--acc);stroke-width:0">${i+1}</text>`;
+      out+=tag(cx+r,cy);
+      const ty=top+i*gap;
+      out+=tag(lx+11,ty-5)+`<text x="${lx+32}" y="${ty}">${esc(domains[i].k)}</text><text class="sub" x="${lx+32}" y="${ty+19}">${domains[i].items.length} skills</text>`;
+    });
+  }
+  svg.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const toast=document.getElementById("toast");
+const show=m=>{toast.textContent=m;toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1800)};
+const navLinks=[...document.querySelectorAll(".links a")];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of navLinks)a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)},{rootMargin:"-45% 0px -50% 0px"});
+for(const a of navLinks){const s=document.querySelector(a.getAttribute("href"));if(s)spy.observe(s)}
+for(const b of document.querySelectorAll(".cp"))b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.c);show(b.dataset.m)}catch(e){show(b.dataset.c)}});
+}
+</script>
+</body>
+</html>
