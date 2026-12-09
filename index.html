@@ -112,6 +112,8 @@ svg .core{font:600 15px Sora,sans-serif}
 .cert .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cert b{font:600 16px/1.3 Sora,sans-serif}
 .cert .meta>span{color:var(--mute);font-size:14px}
+.cert .desc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink);opacity:.85}
+.lb .lbx{display:inline-block;max-width:70ch;margin-top:6px;color:#c9cee0;font-size:14px}
 .cert em{font-style:normal;color:var(--acc);font-size:13px;font-weight:600;margin-top:auto;padding-top:8px}
 .lb{position:fixed;inset:0;z-index:20;background:rgb(6 8 14/.86);display:none;place-items:center;padding:clamp(16px,4vw,48px)}
 .lb.on{display:grid}
@@ -373,8 +375,8 @@ footer{font-size:13px}
 <section class="band field" id="credentials">
   <div class="wrap">
     <div class="sec-h">
-      <div><span class="kick">04 / Credentials</span><h2>Education &amp; certifications</h2></div>
-      <p class="lede">Credentials are issued under my full name, Kryztel Alexandra E. Villanueva. Formal business study in progress, backed by seven credentials in AI, bookkeeping, business law, marketing, project risk and mental health first aid. Select any certificate to view it in full.</p>
+      <div><span class="kick">04 / Credentials</span><h2>Certifications &amp; education</h2></div>
+      <p class="lede">Credentials are issued under my full name, Kryztel Alexandra E. Villanueva. Three professional certifications in bookkeeping, business law and mental health first aid, plus courses in AI, project risk, marketing and digital learning, alongside a business degree in progress. Select any certificate to view it in full.</p>
     </div>
     <div class="gal" id="certs">
       <div class="panel edu">
@@ -427,23 +429,23 @@ const jobs=[
  {t:"Cashier",o:"Arby's & McDonald's",w:"Aug 2019 – Jul 2021",s:2019.58,e:2021.5,b:["Processed financial transactions accurately and efficiently.","Addressed customer inquiries and provided service in high-volume environments."]}
 ];
 const certs=[
- {f:"google-ai",t:"Google AI Essentials",i:"Google · Coursera specialization, 5 courses",d:"Oct 2026",v:"https://coursera.org/verify/specialization/CN8RV3YOZBWF"},
- {f:"risk",t:"Risk Analysis for Project Management",i:"UP Open University · 16 hours",d:"Nov 2026"},
- {f:"marketing",t:"Fundamentals of Marketing",i:"UP Open University · 16 hours",d:"Aug 2026"},
- {f:"odel",t:"Technology in Open Distance eLearning",i:"UP Open University · 16 hours",d:"Aug 2026"},
- {f:"bookkeeper",t:"National Certified Bookkeeper",i:"152nd batch",d:"Certified"},
- {f:"paralegal",t:"Certified Business Law Paralegal",i:"7th batch · Philippines",d:"Certified"},
- {f:"mhfa",t:"Mental Health First Aid",i:"MHFA USA · National Council for Mental Wellbeing",d:"Certified"}
+ {f:"bookkeeper",t:"National Certified Bookkeeper",i:"152nd batch",d:"Certified",x:"Professional bookkeeping: recording business transactions, keeping journals and ledgers, reconciling accounts and preparing basic financial statements."},
+ {f:"paralegal",t:"Certified Business Law Paralegal",i:"7th batch · Philippines",d:"Certified",x:"Paralegal training in business law: contracts, business registration and corporate documents, legal research and preparing legal paperwork."},
+ {f:"mhfa",t:"Mental Health First Aid",i:"MHFA USA · National Council for Mental Wellbeing",d:"Certified",x:"Recognizing the signs of mental health and substance use challenges, responding calmly in a crisis, and guiding people to the right professional support."},
+ {f:"google-ai",t:"Google AI Essentials",i:"Google · Coursera specialization, 5 courses",d:"Oct 2026",v:"https://coursera.org/verify/specialization/CN8RV3YOZBWF",x:"Using generative AI at work: writing effective prompts, speeding up everyday tasks with AI tools, and using AI responsibly."},
+ {f:"risk",t:"Risk Analysis for Project Management",i:"UP Open University · 16 hours",d:"Nov 2026",x:"Identifying, assessing and ranking project risks, then planning responses that keep projects on time and on budget."},
+ {f:"marketing",t:"Fundamentals of Marketing",i:"UP Open University · 16 hours",d:"Aug 2026",x:"Core marketing concepts: market research, target audiences, the marketing mix and building value for customers."},
+ {f:"odel",t:"Technology in Open Distance eLearning",i:"UP Open University · 16 hours",d:"Aug 2026",x:"Using digital platforms and online tools for distance learning, virtual collaboration and self-directed study."}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 
 document.getElementById("domains").innerHTML=domains.map((d,i)=>`<article class="dom sp tilt"><div class="ring">${esc(d.s)}</div><h3>${esc(d.k)}</h3><ul>${d.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
 document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job sp"><div><span class="when">${esc(j.w)}</span><h3>${esc(j.t)}</h3><p class="org">${esc(j.o)}</p>${j.u?`<div class="units">${j.u.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
-document.getElementById("certs").insertAdjacentHTML("beforeend",certs.map((c,n)=>`<button class="cert sp tilt" type="button" data-n="${n}" aria-label="View certificate: ${esc(c.t)}"><span class="shot"><img src="certs/${c.f}.jpg" alt="" loading="lazy"></span><span class="meta"><b>${esc(c.t)}</b><span>${esc(c.i)}</span><em>${esc(c.d)}</em></span></button>`).join(""));
+document.getElementById("certs").insertAdjacentHTML("afterbegin",certs.map((c,n)=>`<button class="cert sp tilt" type="button" data-n="${n}" aria-label="View certificate: ${esc(c.t)}"><span class="shot"><img src="certs/${c.f}.jpg" alt="" loading="lazy"></span><span class="meta"><b>${esc(c.t)}</b><span>${esc(c.i)}</span><p class="desc">${esc(c.x)}</p><em>${esc(c.d)}</em></span></button>`).join(""));
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 let cur=0,last=null;
-const open=n=>{cur=(n+certs.length)%certs.length;const c=certs[cur];lbi.src=`certs/${c.f}.jpg`;lbi.alt=c.t+" certificate";lbc.innerHTML=`<b>${esc(c.t)}</b> · ${esc(c.i)} · ${esc(c.d)}${c.v?` · <a href="${esc(c.v)}" target="_blank" rel="noopener">Verify on Coursera</a>`:""}`;lb.classList.add("on");document.body.style.overflow="hidden";document.getElementById("lbx").focus()};
+const open=n=>{cur=(n+certs.length)%certs.length;const c=certs[cur];lbi.src=`certs/${c.f}.jpg`;lbi.alt=c.t+" certificate";lbc.innerHTML=`<b>${esc(c.t)}</b> · ${esc(c.i)} · ${esc(c.d)}<br><span class="lbx">${esc(c.x)}</span>${c.v?` · <a href="${esc(c.v)}" target="_blank" rel="noopener">Verify on Coursera</a>`:""}`;lb.classList.add("on");document.body.style.overflow="hidden";document.getElementById("lbx").focus()};
 const close=()=>{lb.classList.remove("on");document.body.style.overflow="";last&&last.focus()};
 document.getElementById("certs").addEventListener("click",e=>{const b=e.target.closest(".cert");if(b){last=b;open(+b.dataset.n)}});
 document.getElementById("lbx").addEventListener("click",close);
