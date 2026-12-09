@@ -85,7 +85,7 @@ svg .core{font:600 15px Sora,sans-serif}
 .dom li{font-size:15px;padding-left:18px;position:relative;line-height:1.4}
 .dom li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--acc)}
 .tl{margin-top:40px}
-.axis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.axis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .lane{position:relative;height:40px;margin-top:10px}
 .bar{position:absolute;top:0;height:40px;border-radius:999px;background:var(--field);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.now{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -209,7 +209,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <div class="wrap">
     <div class="sec-h">
       <h2>Experience</h2>
-      <p class="lede">Seven years of front-line service and healthcare operations, from high-volume transactions to patient flow and safety at Inova Fairfax Hospital.</p>
+      <p class="lede">Seven years of front-line service and healthcare operations, from high-volume transactions to patient flow and clinical support at Inova Fairfax Hospital.</p>
     </div>
     <div class="tl" aria-hidden="true">
       <div class="axis" id="axis"></div>
@@ -270,7 +270,6 @@ const domains=[
  {k:"Professional Competencies",s:"PRO",items:["Critical Thinking and Problem-Solving","Adaptability and Continuous Learning","Strategic and Analytical Thinking","Time Management and Prioritization","Written and Verbal Communication","Independent and Collaborative Work","Confidentiality and Professional Integrity"]}
 ];
 const jobs=[
- {t:"Security Officer",o:"Inova Fairfax Hospital",w:"Present · Part-time",s:2026.0,e:2026.95,now:true,b:["Oversee access control, credential verification, and visitor documentation.","Respond to incidents and emergencies with professionalism and sound judgment.","Coordinate with hospital personnel and emergency responders to maintain a safe environment."]},
  {t:"Medical Support Specialist",o:"Inova Fairfax Hospital",w:"Feb 2022 – Jan 2026",s:2022.08,e:2026.0,u:["Intensive Care Unit (ICU)","Psychiatric Unit","Neuroscience Unit"],b:["Provided comprehensive administrative and operational support across critical care, behavioral health, and neuroscience departments.","Coordinated patient admissions, transfers, and discharges while ensuring accurate and timely documentation.","Maintained electronic medical records, patient information, unit reports, and administrative documentation.","Facilitated communication between physicians, nurses, multidisciplinary healthcare teams, patients, and families.","Supported daily clinical workflows in fast-paced and high-acuity healthcare environments.","Maintained patient confidentiality and compliance with HIPAA regulations.","Demonstrated adaptability, sound judgment, and effective multitasking across diverse clinical specialties."]},
  {t:"Customer Service Representative",sh:"Customer Service",o:"Morrison Healthcare",w:"Jul 2020 – Feb 2022",s:2020.5,e:2022.08,b:["Delivered professional customer service through telephone and in-person interactions.","Coordinated patient dietary requirements with clinical personnel.","Maintained accurate patient information and service records."]},
  {t:"Cashier",o:"Arby's & McDonald's",w:"Aug 2019 – Jul 2021",s:2019.58,e:2021.5,b:["Processed financial transactions accurately and efficiently.","Addressed customer inquiries and provided service in high-volume environments."]}
@@ -301,7 +300,7 @@ document.getElementById("lbn").addEventListener("click",()=>open(cur+1));
 lb.addEventListener("click",e=>{if(e.target===lb)close()});
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
 
-const y0=2019,y1=2027;
+const y0=2019,y1=2026;
 document.getElementById("axis").innerHTML=Array.from({length:y1-y0},(_,i)=>`<span>${y0+i}</span>`).join("");
 const pct=v=>((v-y0)/(y1-y0)*100);
 document.getElementById("lanes").innerHTML=[...jobs].reverse().map(j=>`<div class="lane"><div class="bar${j.now?" now":""}" style="left:${pct(j.s)}%;width:${pct(j.e)-pct(j.s)}%" title="${esc(j.t+" · "+j.w)}">${esc(j.sh||j.t)}</div></div>`).join("");
