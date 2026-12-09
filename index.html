@@ -19,13 +19,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alex Villanueva","alternateName":"Kryztel Alexandra E. Villanueva","jobTitle":"Business & Administrative Professional","description":"Business and administrative professional working with AI and digital tools, with healthcare operations experience.","url":"https://alexvillanueva25.github.io/","image":"https://alexvillanueva25.github.io/photo.webp","sameAs":["https://www.linkedin.com/in/alexvillanueva25/"],"address":{"@type":"PostalAddress","addressLocality":"Falls Church","addressRegion":"VA","addressCountry":"US"},"knowsAbout":["Administrative support","Calendar and schedule management","Records management","Data entry","Microsoft 365","Google Workspace","Generative AI tools","Canva","CapCut"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  occasion: a personal site, calm, precise, quietly futuristic
    IDEA   an orbital instrument: one core (the person) with four skill domains in orbit
    PICTURE a tilted orbital system, rings per domain, skill nodes travelling slowly; later a true-scale career band
    COLOUR white / deep graphite at night, ink, one cobalt signal, pale cobalt field
-   TYPE   Sora 500/600 display + Inter text
+   TYPE   Unbounded display / Space Grotesk titles / Inter text / JetBrains Mono labels
    LAYOUT title across the top, orbit full width beneath with domain readouts; phone: title, orbit, readouts stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#05070f);--ink:light-dark(#0b0d14,#eef0f7);--mute:light-dark(#5b6072,#9aa0b4);--line:light-dark(#e4e6ee,#22263a);--acc:light-dark(#2b4bff,#8096ff);--field:light-dark(#eef1ff,#121733);--card:light-dark(#fafbff,#0d1120);--cy:light-dark(#0891b2,#22d3ee);--on:light-dark(#fff,#05070f)}
 :root[data-theme=light]{color-scheme:light}
@@ -33,13 +33,13 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--ft);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.mark{display:flex;align-items:center;gap:10px;font:600 16px Sora,sans-serif;text-decoration:none}
+.mark{display:flex;align-items:center;gap:10px;font:600 16px var(--ft);text-decoration:none}
 .mark i{flex:none;width:36px;height:36px;border-radius:50%;background:#fff url(photo.webp) 50% 24%/190% no-repeat;border:1.5px solid var(--acc)}
 .links{display:flex;gap:4px;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .hero h1{font-size:clamp(40px,7vw,84px);line-height:1}
 .legal{margin:12px 0 0;font:500 15px Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:10px}
 .legal::before{content:"";width:22px;height:1.5px;background:var(--acc)}
-.role{font:500 clamp(17px,2vw,22px)/1.35 Sora,sans-serif;color:var(--mute);margin:18px 0 0;max-width:46ch}
+.role{font:500 clamp(17px,2vw,22px)/1.35 var(--ft);color:var(--mute);margin:18px 0 0;max-width:46ch}
 .role b{color:var(--acc);font-weight:500}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .loc{display:flex;flex-direction:column;gap:14px;justify-self:end;text-align:right}
@@ -64,14 +64,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 svg text{font:500 14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 svg .sub{fill:var(--mute);font-size:13px}
-svg .core{font:600 15px Sora,sans-serif}
+svg .core{font:600 15px var(--ft)}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin var(--d,60s) linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats div{padding:22px clamp(12px,2vw,28px);border-left:1px solid var(--line)}
 .stats div:first-child{border-left:0;padding-left:0}
-.stats b{display:block;font:600 clamp(30px,4vw,44px)/1 Sora,sans-serif}
+.stats b{display:block;font:600 clamp(30px,4vw,44px)/1 var(--ft)}
 .stats span{color:var(--mute);font-size:14px}
 .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start}
 .sec-h h2{font-size:clamp(30px,3.6vw,44px)}
@@ -82,7 +82,7 @@ svg .core{font:600 15px Sora,sans-serif}
 .field{background:var(--field)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
 .dom{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
-.dom .ring{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);display:grid;place-items:center;font:600 14px Sora,sans-serif;color:var(--acc);margin-bottom:18px}
+.dom .ring{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);display:grid;place-items:center;font:600 14px var(--ft);color:var(--acc);margin-bottom:18px}
 .dom h3{font-size:19px;margin-bottom:14px}
 .dom ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .dom li{font-size:15px;padding-left:18px;position:relative;line-height:1.4}
@@ -113,7 +113,7 @@ svg .core{font:600 15px Sora,sans-serif}
 .cert .shot{aspect-ratio:16/11;background:light-dark(#f1f2f6,#1a1e2e);display:grid;place-items:center;padding:12px;border-bottom:1px solid var(--line)}
 .cert img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 2px 10px rgb(0 0 0/.12)}
 .cert .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.cert b{font:600 16px/1.3 Sora,sans-serif}
+.cert b{font:600 16px/1.3 var(--ft)}
 .cert .meta>span{color:var(--mute);font-size:14px}
 .cert .desc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink);opacity:.85}
 .lb .lbx{display:inline-block;max-width:70ch;margin-top:6px;color:#c9cee0;font-size:14px}
@@ -127,7 +127,7 @@ svg .core{font:600 15px Sora,sans-serif}
 .lb .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255/.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}
 .lb .nav{display:flex;gap:10px}
 .lb .nav button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgb(255 255 255/.3);background:transparent;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
-.seal{flex:none;width:38px;height:38px;border-radius:50%;background:var(--field);display:grid;place-items:center;color:var(--acc);font:600 13px Sora,sans-serif}
+.seal{flex:none;width:38px;height:38px;border-radius:50%;background:var(--field);display:grid;place-items:center;color:var(--acc);font:600 13px var(--ft)}
 .contact{background:var(--ink);color:var(--bg)}
 .contact h2{font-size:clamp(34px,5vw,60px);max-width:16ch}
 .contact p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));max-width:52ch;margin:18px 0 28px}
@@ -137,7 +137,7 @@ svg .core{font:600 15px Sora,sans-serif}
 .reach{display:grid;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
 .reach .line{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);min-height:72px}
 .reach span{font-size:14px;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
-.reach a,.reach b{font:500 clamp(15px,1.45vw,18px) Sora,sans-serif;color:var(--bg);text-decoration:none;overflow-wrap:normal}
+.reach a,.reach b{font:500 clamp(15px,1.45vw,18px) var(--ft);color:var(--bg);text-decoration:none;overflow-wrap:normal}
 .reach a:hover{text-decoration:underline;text-underline-offset:4px}
 .cp{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);font:500 14px Inter,sans-serif;cursor:pointer}
 .cp:hover{background:var(--bg);color:var(--ink)}
@@ -187,7 +187,7 @@ body{transition:background-color .4s,color .4s}
 .lbtns{display:grid;gap:2px}
 .orb.narrow .lbtns{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dbtn{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;align-items:center;text-align:left;padding:8px 12px;border-radius:14px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background-color .2s,border-color .2s}
-.dbtn i{grid-row:span 2;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:600 12px Sora,sans-serif;font-style:normal;transition:background-color .2s,color .2s}
+.dbtn i{grid-row:span 2;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:600 12px var(--ft);font-style:normal;transition:background-color .2s,color .2s}
 .dbtn b{font-weight:500;font-size:15px;line-height:1.25}
 .dbtn small{color:var(--mute);font-size:13px}
 .dbtn:hover{background:var(--field)}
@@ -313,7 +313,7 @@ footer{font-size:13px}
 .vtab th{font-size:12px;font-weight:500;color:var(--mute)}
 .vtab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
 .vnote{margin:auto 0 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
-.vnote b{color:var(--ink);font:600 15px Sora,sans-serif}
+.vnote b{color:var(--ink);font:600 15px var(--ft)}
 .hb{display:grid;gap:6px}
 .hl b{display:block;font-weight:600;font-size:14px;line-height:1.3}
 .hl span{font-size:12px;color:var(--mute)}
@@ -343,7 +343,7 @@ footer{font-size:13px}
 .hbar:focus-visible,.ub:focus-visible,.dot:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .vtip{position:fixed;left:0;top:0;z-index:25;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.35;max-width:260px;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .12s}
 .vtip.on{opacity:1}
-.vtip strong{display:block;font:600 14px Sora,sans-serif}
+.vtip strong{display:block;font:600 14px var(--ft)}
 .vtip span{opacity:.75}
 /* skill search */
 .ksearch{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:32px}
@@ -438,7 +438,7 @@ footer{font-size:13px}
 .fli.tool i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:var(--on);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 40%,var(--cy)))}
 .fli.tool svg{width:14px;height:14px}
 .fli.info{flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px 9px}
-.fli.info b{font:600 18px/1.15 Sora,sans-serif;background:linear-gradient(110deg,var(--ink) 30%,var(--acc) 80%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fli.info b{font:600 18px/1.15 var(--ft);background:linear-gradient(110deg,var(--ink) 30%,var(--acc) 80%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
 .fli.info small{font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .fl:hover .fli,.fl:focus-visible .fli{border-color:var(--acc);box-shadow:0 12px 34px color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--card) 88%,transparent)}
 .fl:focus-visible{outline:none}
@@ -450,6 +450,46 @@ footer{font-size:13px}
 @media(prefers-reduced-motion:reduce){.fli,#osvg .star,#osvg .pulse{animation:none}}
 @media print{.floats{display:none}}
 @media(min-width:601px) and (max-width:1060px){nav .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:6px}.kbtn{margin-left:auto}.links{order:3;width:100%;margin-left:0;justify-content:center}}
+
+/* ---------- type system: display / title / text / label ---------- */
+:root{--fd:"Unbounded","Space Grotesk",system-ui,sans-serif;--ft:"Space Grotesk",Inter,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:var(--ft)}
+.hero h1,.sec-h h2,.contact h2{font-family:var(--fd);font-weight:600;letter-spacing:-.035em}
+.hero h1{font-size:clamp(36px,6.1vw,78px);line-height:1.02}
+.sec-h h2{font-size:clamp(26px,3.1vw,40px);line-height:1.12;font-weight:500}
+.contact h2{font-size:clamp(30px,4.4vw,54px);line-height:1.08;font-weight:500;background:none;color:var(--ink)}
+h3{font-weight:600;letter-spacing:-.015em}
+.dom h3,.cert b,.vp h3,.panel h3,.msg h3{font-family:var(--ft)}
+.role{font-family:var(--ft);font-weight:500;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 78%,var(--mute))}
+.legal{font-family:var(--fm);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+/* highlighted phrase inside each headline */
+.hl{font-style:normal;position:relative;white-space:nowrap;background:linear-gradient(100deg,var(--acc),color-mix(in srgb,var(--acc) 35%,var(--cy)) 60%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.09em;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--cy));opacity:.55;box-shadow:0 0 12px color-mix(in srgb,var(--cy) 60%,transparent);transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .25s}
+.hl.lit::after{transform:none}
+@media(max-width:420px){.hl{white-space:normal}}
+/* section label: number badge + decoding word */
+.kick::before{display:none}
+.kick{gap:10px}
+.kick b{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 7px;border-radius:7px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font:600 11px var(--fm);letter-spacing:.04em;box-shadow:0 0 14px color-mix(in srgb,var(--acc) 22%,transparent)}
+.kt{color:var(--mute)}
+/* intro paragraphs carry an accent rail so they read as the lead-in */
+.sec-h .lede{position:relative;padding-left:22px;color:var(--ink)}
+.sec-h .lede::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--acc),var(--cy) 70%,transparent)}
+.about .lede+p{color:var(--mute)}
+/* job cards: date tag, stronger title, quieter organisation */
+.job .when{display:inline-block;font:500 11.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.job h3{font-size:clamp(20px,2vw,24px);margin:14px 0 4px}
+.job .org{font-family:var(--ft);font-weight:500;color:color-mix(in srgb,var(--ink) 65%,var(--mute))}
+.job ul{color:color-mix(in srgb,var(--ink) 82%,var(--mute))}
+.dom h3{font-size:19px}
+.dom li{color:color-mix(in srgb,var(--ink) 85%,var(--mute))}
+/* numbers read as data */
+.stats b,.vnote b,.fli.info b{font-family:var(--ft);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats b{font-size:clamp(34px,4.4vw,50px)}
+.stats span{font-family:var(--fm);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.btn,.act,.dbtn b{font-family:var(--ft)}
+.btn{font-weight:600;letter-spacing:.01em}
+@media print{.hl{color:#0b0d14!important;background:none!important}.hl::after{display:none}}
 </style>
 <script>var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t</script>
 </head>
@@ -474,7 +514,7 @@ footer{font-size:13px}
   <div class="wrap">
     <div class="top">
       <div>
-        <span class="kick">Portfolio / 2026</span><h1>Alex Villanueva</h1>
+        <span class="kick"><b>2026</b><span class="kt">Portfolio</span></span><h1>Alex Villanueva</h1>
         <p class="legal">Kryztel Alexandra E. Villanueva</p>
         <p class="role">Business &amp; Administrative Professional <b>·</b> AI &amp; Digital Technology <b>·</b> Creative Solutions</p>
         <p class="typer"><span class="sr">Ready to help with administrative support, scheduling, records and data, AI-powered workflows, and visual content.</span><span aria-hidden="true">Ready to help with <span class="tw" id="tw">administrative &amp; executive support</span><i class="caret"></i></span></p>
@@ -503,7 +543,7 @@ footer{font-size:13px}
 
 <section class="band about" id="about">
   <div class="wrap sec-h">
-    <div><span class="kick">01 / About</span><h2>Practical operations, powered by modern tools</h2></div>
+    <div><span class="kick"><b>01</b><span class="kt">About</span></span><h2>Practical operations, powered by <em class="hl">modern tools</em></h2></div>
     <div>
       <p class="lede">Versatile and technology-driven professional with over five years of customer service experience and a diverse background in healthcare, banking, and administrative operations. Skilled in business support, digital productivity, artificial intelligence, data management, graphic design, video editing, and digital content creation.</p>
       <p>Adept at leveraging modern technologies and AI-powered tools to streamline workflows, enhance productivity, and develop creative solutions. A highly adaptable and resourceful professional committed to continuous learning, innovation, and delivering high-quality results in dynamic work environments.</p>
@@ -516,7 +556,7 @@ footer{font-size:13px}
 <section class="band field" id="expertise">
   <div class="wrap">
     <div class="sec-h">
-      <div><span class="kick">02 / Expertise</span><h2>Core expertise</h2></div>
+      <div><span class="kick"><b>02</b><span class="kt">Expertise</span></span><h2>Core <em class="hl">expertise</em></h2></div>
       <p class="lede">Four domains that work together: steady operations at the centre, technology and AI to speed them up, creative skills to communicate them, and the professional habits that hold it all together.</p>
     </div>
     <div class="ksearch"><input id="ks" type="search" placeholder="Search 30 skills: try data, AI, design" aria-label="Search skills" autocomplete="off"><span id="kc" aria-live="polite"></span></div>
@@ -527,7 +567,7 @@ footer{font-size:13px}
 <section class="band" id="experience">
   <div class="wrap">
     <div class="sec-h">
-      <div><span class="kick">03 / Experience</span><h2>Experience</h2></div>
+      <div><span class="kick"><b>03</b><span class="kt">Experience</span></span><h2>Work <em class="hl">experience</em></h2></div>
       <p class="lede">Seven years of front-line service and healthcare operations, from high-volume transactions to patient flow and clinical support at Inova Fairfax Hospital.</p>
     </div>
     <div class="tl" aria-hidden="true">
@@ -541,7 +581,7 @@ footer{font-size:13px}
 <section class="band field" id="insights">
   <div class="wrap">
     <div class="sec-h">
-      <div><span class="kick">04 / Insights</span><h2>Career at a glance</h2></div>
+      <div><span class="kick"><b>04</b><span class="kt">Insights</span></span><h2>Career <em class="hl">at a glance</em></h2></div>
       <p class="lede">The numbers behind the story, taken straight from my work history and credentials. Hover or tap any bar or dot for detail, select a credential to open it, or switch a chart to a table.</p>
     </div>
     <div class="viz" id="viz"></div>
@@ -551,7 +591,7 @@ footer{font-size:13px}
 <section class="band" id="credentials">
   <div class="wrap">
     <div class="sec-h">
-      <div><span class="kick">05 / Credentials</span><h2>Certifications &amp; education</h2></div>
+      <div><span class="kick"><b>05</b><span class="kt">Credentials</span></span><h2><em class="hl">Certifications</em> &amp; education</h2></div>
       <p class="lede">Credentials are issued under my full name, Kryztel Alexandra E. Villanueva. Three professional certifications in bookkeeping, business law and mental health first aid, plus courses in AI, project risk, marketing and digital learning, alongside a business degree in progress. Select any certificate to view it in full.</p>
     </div>
     <div class="gal" id="certs">
@@ -569,7 +609,7 @@ footer{font-size:13px}
 <section class="band contact" id="contact">
   <div class="wrap row">
     <div>
-      <span class="kick">06 / Contact</span><h2>Let's build something efficient together</h2>
+      <span class="kick"><b>06</b><span class="kt">Contact</span></span><h2>Let's build something <em class="hl">efficient</em> together</h2>
       <p>Open to administrative, operations and AI-enabled support roles in the Falls Church and Northern Virginia area, and remote.</p>
       <div class="acts"><button class="act" type="button" id="vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Save contact card</button><button class="act" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share portfolio</button><button class="act" type="button" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Save as PDF</button></div>
     </div>
@@ -786,7 +826,7 @@ const tick=()=>{clock.textContent="Local time "+fmt.format(new Date())};tick();s
 /* section labels decode themselves when they scroll into view */
 const GL="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/_#";
 const scramble=el=>{const f=el.dataset.t||(el.dataset.t=el.textContent);el.setAttribute("aria-label",f);const t0=performance.now(),D=750;const step=t=>{const p=Math.min(1,(t-t0)/D),k=Math.floor(p*f.length);el.textContent=[...f].map((c,i)=>i<k||c===" "||c==="/"?c:GL[Math.random()*GL.length|0]).join("");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-if(!RM&&"IntersectionObserver" in window){const ko=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ko.unobserve(e.target);setTimeout(()=>scramble(e.target),150)}});for(const k of document.querySelectorAll(".kick"))ko.observe(k)}
+if(!RM&&"IntersectionObserver" in window){const ko=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ko.unobserve(e.target);setTimeout(()=>scramble(e.target),150)}});for(const k of document.querySelectorAll(".kick .kt"))ko.observe(k)}
 
 /* scroll progress + back to top */
 const prog=document.getElementById("prog"),totop=document.getElementById("totop");
@@ -1006,6 +1046,9 @@ mform.addEventListener("submit",e=>{
   show("Opening your email app...");
 });
 for(const f of [mform.n,mform.m])f.addEventListener("input",()=>{f.removeAttribute("aria-invalid");ferr.textContent=""});
+
+/* headline highlight underline draws in on view */
+{const hls=document.querySelectorAll(".hl");if(RM||!("IntersectionObserver" in window))hls.forEach(h=>h.classList.add("lit"));else{const ho=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("lit");ho.unobserve(e.target)}},{rootMargin:"0px 0px -12% 0px"});hls.forEach(h=>ho.observe(h))}}
 }
 </script>
 </body>
