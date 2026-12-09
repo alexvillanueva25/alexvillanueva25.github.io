@@ -150,7 +150,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 @media(max-width:760px){.top,.sec-h,.job,.cols{grid-template-columns:minmax(0,1fr)}.loc{justify-self:start;text-align:left}.status,.cta{justify-content:flex-start}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:4px;padding-bottom:4px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-8px}.links::-webkit-scrollbar{display:none}.links a{flex:none}.tl{display:none}.reach .line{min-height:64px}}
-@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}.grid4{grid-template-columns:minmax(0,1fr)}.axis span:nth-child(even){visibility:hidden}.bar{font-size:13px;padding:0 10px}.fig{height:290px}}
+@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}.grid4{grid-template-columns:minmax(0,1fr)}.axis span:nth-child(even){visibility:hidden}.bar{font-size:13px;padding:0 10px}.fig{height:320px}}
 
 /* ---------- interactive layer ---------- */
 body{transition:background-color .4s,color .4s}
@@ -422,6 +422,34 @@ footer{font-size:13px}
 @media(max-width:760px){.msg,#mform .two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.caret{animation:none}}
 @media print{.skip,.typer,.badge,.msg form,.msg>div>p,.msg h3{display:none!important}.msg{border:0;margin:0;padding:0}}
+
+/* ---------- orbit floaters & sky ---------- */
+#osvg .star{fill:var(--ink);opacity:.55;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.08}}
+#osvg .link{stroke:var(--acc);stroke-opacity:.22;stroke-width:1;stroke-dasharray:2 6}
+#osvg .big{filter:drop-shadow(0 0 5px var(--acc))}
+#osvg .pulse{transform-box:fill-box;transform-origin:center;animation:ping 3.2s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(1.75);opacity:0}}
+.floats{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;pointer-events:auto}
+.fli{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgb(0 0 0/.18),inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap;animation:bob var(--bt,5s) ease-in-out var(--bd,0s) infinite alternate;transition:border-color .25s,box-shadow .25s,background-color .25s}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.fli.tool{font-size:13px;font-weight:500}
+.fli.tool i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:var(--on);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 40%,var(--cy)))}
+.fli.tool svg{width:14px;height:14px}
+.fli.info{flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px 9px}
+.fli.info b{font:600 18px/1.15 Sora,sans-serif;background:linear-gradient(110deg,var(--ink) 30%,var(--acc) 80%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fli.info small{font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fl:hover .fli,.fl:focus-visible .fli{border-color:var(--acc);box-shadow:0 12px 34px color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--card) 88%,transparent)}
+.fl:focus-visible{outline:none}
+.fl:focus-visible .fli{outline:2px solid var(--acc);outline-offset:3px}
+.orb.narrow .fli{padding:6px 10px;font-size:12px;border-radius:12px}
+.orb.narrow .fli.tool i{width:20px;height:20px;border-radius:6px}
+.orb.narrow .fli.info b{font-size:15px}
+.orb.narrow .fli.info small{font-size:9.5px}
+@media(prefers-reduced-motion:reduce){.fli,#osvg .star,#osvg .pulse{animation:none}}
+@media print{.floats{display:none}}
+@media(min-width:601px) and (max-width:1060px){nav .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:6px}.kbtn{margin-left:auto}.links{order:3;width:100%;margin-left:0;justify-content:center}}
 </style>
 <script>var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t</script>
 </head>
@@ -460,7 +488,7 @@ footer{font-size:13px}
       </div>
     </div>
     <div class="orb" id="orb">
-      <div class="fig hud" id="orbit" role="img" aria-label="Four skill domains orbiting a core of AI-enabled operations: Administrative and business operations, Technology and AI, Digital media and creative, Professional competencies"><svg id="osvg"></svg><span class="readout" aria-hidden="true">ORBIT.SYS // 4 domains · 30 skills</span></div>
+      <div class="fig hud" id="orbit"><svg id="osvg" role="img" aria-label="Four skill domains orbiting a core of AI-enabled operations: Administrative and business operations, Technology and AI, Digital media and creative, Professional competencies"></svg><div class="floats" id="floats"></div><span class="readout" aria-hidden="true">ORBIT.SYS // 4 domains · 30 skills</span></div>
       <div class="legend"><div class="lbtns" id="lbtns"></div><div class="lpanel" id="lpanel" aria-live="polite"></div></div>
       <div class="tip" id="tip" aria-hidden="true"></div>
     </div>
@@ -635,7 +663,28 @@ document.getElementById("lanes").innerHTML=jobs.map((j,n)=>[j,n]).reverse().map(
 
 const svg=document.getElementById("osvg");
 const NS="http://www.w3.org/2000/svg";
-const orb=document.getElementById("orb"),tip=document.getElementById("tip");
+const orb=document.getElementById("orb"),tip=document.getElementById("tip"),floats=document.getElementById("floats");
+const ICONS={
+ spark:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><circle cx="19" cy="19" r="2"/></svg>`,
+ grid:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>`,
+ brush:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="16" cy="10" r="1.3" fill="currentColor"/><path d="M13 16a2 2 0 1 1-2-2"/></svg>`,
+ cal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`
+};
+const FLOATS=[
+ {k:"info",v:"5+ yrs",t:"Customer service",go:"experience",a:"5 plus years in customer service. Go to Experience"},
+ {k:"tool",i:"spark",t:"ChatGPT",q:"chatgpt",a:"ChatGPT. Show matching skills"},
+ {k:"info",v:"7",t:"Credentials",go:"credentials",m:1,a:"7 certifications and courses. Go to Credentials"},
+ {k:"tool",i:"grid",t:"Excel",q:"excel",a:"Excel. Show matching skills"},
+ {k:"info",v:"HIPAA",t:"Confidential records",go:"experience",a:"HIPAA-compliant patient records. Go to Experience"},
+ {k:"tool",i:"brush",t:"Canva",q:"canva",a:"Canva. Show matching skills"}
+];
+/* where each card sits: in the clear space above and below the rings, never on the photo */
+const floatPos=(narrow,W,H,cx,cy,R,t)=>{
+  const ry=R*t,yt=cy-ry,yb=cy+ry,cl=(v,a,b)=>Math.min(Math.max(v,a),b);
+  if(narrow){const dx=R*.78;return[[cx-dx,22],[cx+dx,22],[cx-dx,H-18],[cx+dx,H-18]].map(([x,y])=>[cl(x,58,W-58),y])}
+  const top=Math.max(yt-30,44),bot=Math.min(yb+30,H-30);
+  return[[cx-R*.72,top+6],[cx-R*.12,top-14],[cx+R*.5,top+4],[cx-R*.55,bot],[cx+R*.14,bot+6],[cx+R*.7,bot-8]].map(([x,y])=>[cl(x,80,W-390),y]);
+};
 const draw=()=>{
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   const narrow=W<900;orb.classList.toggle("narrow",narrow);
@@ -645,6 +694,11 @@ const draw=()=>{
   const radii=[0.34,0.56,0.78,1].map(f=>f*maxR);
   const durs=[48,70,95,130];
   let out=`<defs><radialGradient id="glow"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient></defs>`;
+  out+=`<linearGradient id="halo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--cy)"/></linearGradient>`;
+  {let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const sw=narrow?W:W-320;
+   for(let k=0;k<(narrow?34:58);k++){const x=rnd()*sw,y=rnd()*H,r=.5+rnd()*1.3;out+=`<circle class="star" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" style="animation-delay:${(rnd()*4).toFixed(2)}s;animation-duration:${(2.6+rnd()*3).toFixed(2)}s"/>`}}
+  const fp=floatPos(narrow,W,H,cx,cy,maxR,tilt);
+  if(!narrow)for(const p of fp)out+=`<line class="link" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`;
   out+=`<circle cx="${cx}" cy="${cy}" r="${maxR*0.38}" fill="url(#glow)"/>`;
   {const a=0.75,x2=(Math.cos(a)*maxR).toFixed(1),y2=(Math.sin(a)*maxR).toFixed(1);
    out+=`<linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="${maxR}" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="var(--cy)" stop-opacity="0"/><stop offset="1" stop-color="var(--cy)" stop-opacity=".24"/></linearGradient>`;
@@ -652,12 +706,14 @@ const draw=()=>{
   radii.forEach((r,i)=>{
     const n=domains[i].items.length;
     let dots="";
-    for(let k=0;k<n;k++){const a=k/n*Math.PI*2+i*0.7;const big=k===0;const x=(Math.cos(a)*r).toFixed(1),y=(Math.sin(a)*r).toFixed(1);dots+=`<g data-s="${i}-${k}"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle class="dt" cx="${x}" cy="${y}" r="${big?7:4}" fill="${big?"var(--acc)":"var(--bg)"}" stroke="var(--acc)" stroke-width="${big?0:1.6}"/></g>`}
+    for(let k=0;k<n;k++){const a=k/n*Math.PI*2+i*0.7;const big=k===0;const x=(Math.cos(a)*r).toFixed(1),y=(Math.sin(a)*r).toFixed(1);dots+=`<g data-s="${i}-${k}"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle class="dt${big?" big":""}" cx="${x}" cy="${y}" r="${big?7:4}" fill="${big?"var(--acc)":"var(--bg)"}" stroke="var(--acc)" stroke-width="${big?0:1.6}"/></g>`}
     out+=`<g class="rg" data-ring="${i}" transform="translate(${cx} ${cy}) scale(1 ${tilt})"><circle class="track" r="${r}" fill="none" stroke="var(--line)" stroke-width="${1.4/tilt*0.7}"/><g class="spin" style="--d:${durs[i]}s${i%2?";animation-direction:reverse":""}"><circle r="${r}" fill="none" stroke="none"/>${dots}</g></g>`;
   });
   const cr=Math.max(44,Math.min(78,maxR*0.2));
   out+=`<clipPath id="face"><circle cx="${cx}" cy="${cy}" r="${cr}"/></clipPath>`;
-  out+=`<circle cx="${cx}" cy="${cy}" r="${cr*1.22}" fill="none" stroke="var(--acc)" stroke-opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${cr+4}" fill="var(--acc)"/>`;
+  out+=`<circle class="pulse" cx="${cx}" cy="${cy}" r="${cr+4}" fill="none" stroke="var(--cy)" stroke-width="1.5"/>`;
+  out+=`<g transform="translate(${cx} ${cy})"><g class="spin" style="--d:40s;animation-direction:reverse"><circle r="${(cr*1.42).toFixed(1)}" fill="none" stroke="var(--acc)" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round"/></g><g class="spin" style="--d:22s"><circle r="${(cr*1.22).toFixed(1)}" fill="none" stroke="url(#halo)" stroke-width="2" stroke-dasharray="14 8" stroke-linecap="round"/></g></g>`;
+  out+=`<circle cx="${cx}" cy="${cy}" r="${cr+4}" fill="url(#halo)"/>`;
   out+=`<image href="photo.webp" x="${cx-cr*1.15}" y="${cy-cr*0.95}" width="${cr*2.3}" height="${cr*2.3}" clip-path="url(#face)" preserveAspectRatio="xMidYMin slice"/>`;
   out+=`<text class="core" x="${cx}" y="${cy+cr*1.22+24}" text-anchor="middle">AI-enabled operations</text>`;
   radii.forEach((r,i)=>{
@@ -665,9 +721,14 @@ const draw=()=>{
     out+=`<g class="mk" data-ring="${i}"><circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--acc);stroke-width:0">${i+1}</text></g>`;
   });
   svg.innerHTML=out;
+  const fl=narrow?FLOATS.filter(f=>f.k==="tool"||f.m):FLOATS;
+  floats.innerHTML=fl.slice(0,fp.length).map((f,i)=>`<button type="button" class="fl" data-f="${FLOATS.indexOf(f)}" style="left:${fp[i][0].toFixed(1)}px;top:${fp[i][1].toFixed(1)}px;--bd:${(i*.7).toFixed(1)}s;--bt:${(5+i%3).toFixed(1)}s" aria-label="${esc(f.a)}"><span class="fli ${f.k}">${f.k==="tool"?`<i>${ICONS[f.i]}</i>${esc(f.t)}`:`<b>${esc(f.v)}</b><small>${esc(f.t)}</small>`}</span></button>`).join("");
   if(typeof place==="function")place();
 };
 const ro=new ResizeObserver(draw);ro.observe(svg);
+floats.addEventListener("click",e=>{const b=e.target.closest(".fl");if(!b)return;const f=FLOATS[+b.dataset.f];
+  if(f.q){const c=document.querySelector(`#chips button[data-q="${f.q}"]`);if(c)c.click()}
+  else document.getElementById(f.go).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 
 /* orbit legend: select a domain to light its ring and list its skills */
 const lbtns=document.getElementById("lbtns"),lpanel=document.getElementById("lpanel");
