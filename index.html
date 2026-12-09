@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  occasion: a personal site, calm, precise, quietly futuristic
    IDEA   an orbital instrument: one core (the person) with four skill domains in orbit
@@ -24,7 +24,7 @@
    COLOUR white / deep graphite at night, ink, one cobalt signal, pale cobalt field
    TYPE   Sora 500/600 display + Inter text
    LAYOUT title across the top, orbit full width beneath with domain readouts; phone: title, orbit, readouts stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d14);--ink:light-dark(#0b0d14,#eef0f7);--mute:light-dark(#5b6072,#9aa0b4);--line:light-dark(#e4e6ee,#22263a);--acc:light-dark(#2b4bff,#8096ff);--field:light-dark(#eef1ff,#121733);--card:light-dark(#fafbff,#10131f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#05070f);--ink:light-dark(#0b0d14,#eef0f7);--mute:light-dark(#5b6072,#9aa0b4);--line:light-dark(#e4e6ee,#22263a);--acc:light-dark(#2b4bff,#8096ff);--field:light-dark(#eef1ff,#121733);--card:light-dark(#fafbff,#0d1120);--cy:light-dark(#0891b2,#22d3ee);--on:light-dark(#fff,#05070f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -225,11 +225,74 @@ body{transition:background-color .4s,color .4s}
 .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .25s}
 .btn:not(.ghost):hover{box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 35%,transparent)}
 @media(prefers-reduced-motion:reduce){.hero h1 .ch,.status::before,.lpanel li{animation:none}.rv{opacity:1;translate:none}body{transition:none}}
+
+/* ---------- futuristic layer ---------- */
+.mono,.kick,.clock,.readout,.axis{font-family:"JetBrains Mono",ui-monospace,monospace}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.5px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 15%,transparent 75%)}
+.bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.26;animation:drift 26s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){background:var(--acc);left:-12vmax;top:-14vmax}
+.bgfx i:nth-child(2){background:var(--cy);right:-16vmax;top:30vh;opacity:.16;animation-duration:34s}
+:root[data-theme=light] .bgfx i{opacity:.12}
+@keyframes drift{to{transform:translate(9vmax,12vmax) scale(1.15)}}
+body{background:var(--bg)}
+.field{background:color-mix(in srgb,var(--field) 55%,transparent)}
+nav{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:18px;white-space:nowrap}
+.kick::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--acc),var(--cy))}
+.hero .kick{margin-bottom:20px}
+.grad{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 30%,var(--acc) 48%,var(--cy) 58%,var(--ink) 76%,var(--ink) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{from{background-position:0 0}to{background-position:100% 0}}
+.clock{font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+/* HUD frame on the orbit */
+.hud::before,.hud::after{content:"";position:absolute;width:22px;height:22px;border:1.5px solid var(--acc);opacity:.7;pointer-events:none}
+.hud::before{left:0;top:0;border-right:0;border-bottom:0}
+.hud::after{left:0;bottom:0;border-right:0;border-top:0}
+.readout{position:absolute;left:32px;top:2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* glass cards with a travelling edge light */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dom,.job,.cert,.panel{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sp::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--acc) 72%,var(--cy) 84%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:ang 3.6s linear infinite paused;pointer-events:none;z-index:1}
+.sp:hover::before{opacity:1;animation-play-state:running}
+@keyframes ang{to{--ang:360deg}}
+.dom .ring{box-shadow:0 0 18px color-mix(in srgb,var(--acc) 30%,transparent),inset 0 0 10px color-mix(in srgb,var(--acc) 20%,transparent)}
+/* buttons */
+.btn{color:var(--on)}
+.btn:not(.ghost){background:linear-gradient(120deg,var(--acc),color-mix(in srgb,var(--acc) 45%,var(--cy)))}
+.btn.ghost{background:color-mix(in srgb,var(--bg) 40%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.stats b{background:linear-gradient(120deg,var(--ink) 30%,var(--acc) 75%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:13px}
+.axis{font-size:12px;letter-spacing:.08em}
+.bar{background:color-mix(in srgb,var(--field) 70%,transparent)}
+.bar:hover{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 45%,var(--cy)));color:var(--on)}
+.units span{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.dbtn[aria-expanded=true] i{color:var(--on);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 60%,transparent)}
+.totop{color:var(--on);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 45%,var(--cy)))}
+/* contact: dark glass panel in both themes, not an inverted block */
+.contact{color:var(--ink);background:radial-gradient(ellipse 70% 90% at 0% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),radial-gradient(ellipse 60% 80% at 100% 100%,color-mix(in srgb,var(--cy) 14%,transparent),transparent 60%),color-mix(in srgb,var(--card) 80%,transparent);border-top:1px solid var(--line)}
+.contact h2{background:linear-gradient(110deg,var(--ink) 40%,var(--acc) 80%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact p{color:var(--mute)}
+.reach{border-top-color:var(--line)}
+.reach .line{border-bottom-color:var(--line)}
+.reach span{color:var(--mute);font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.reach a,.reach b{color:var(--ink)}
+.cp{border-color:var(--line);color:var(--ink)}
+.cp:hover{background:var(--acc);border-color:var(--acc);color:var(--on)}
+footer{font-size:13px}
+/* cursor ring */
+.cring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--acc);border-radius:50%;pointer-events:none;z-index:30;opacity:0;transition:width .25s,height .25s,margin .25s,opacity .3s,background-color .25s}
+.cring.on{opacity:.75}
+.cring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.lb{background:rgb(3 5 12/.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(max-width:600px){.bgfx i{filter:blur(60px)}.readout{display:none}.hud::before,.hud::after{display:none}}
+@media(prefers-reduced-motion:reduce){.bgfx i,.grad,.sp::before{animation:none}}
 </style>
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t</script>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cring" id="cring" aria-hidden="true"></div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <nav aria-label="Main">
   <div class="wrap">
@@ -245,12 +308,12 @@ body{transition:background-color .4s,color .4s}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Alex Villanueva</h1>
+        <span class="kick">Portfolio / 2026</span><h1>Alex Villanueva</h1>
         <p class="legal">Kryztel Alexandra E. Villanueva</p>
         <p class="role">Business &amp; Administrative Professional <b>·</b> AI &amp; Digital Technology <b>·</b> Creative Solutions</p>
       </div>
       <div class="loc">
-        <span class="status">Falls Church, Virginia</span>
+        <span class="status">Falls Church, Virginia</span><span class="clock" id="clock"></span>
         <div class="cta">
           <a class="btn" href="#contact">Get in touch</a>
           <a class="btn ghost" href="#experience">View experience</a>
@@ -258,7 +321,7 @@ body{transition:background-color .4s,color .4s}
       </div>
     </div>
     <div class="orb" id="orb">
-      <div class="fig" id="orbit" role="img" aria-label="Four skill domains orbiting a core of AI-enabled operations: Administrative and business operations, Technology and AI, Digital media and creative, Professional competencies"><svg id="osvg"></svg></div>
+      <div class="fig hud" id="orbit" role="img" aria-label="Four skill domains orbiting a core of AI-enabled operations: Administrative and business operations, Technology and AI, Digital media and creative, Professional competencies"><svg id="osvg"></svg><span class="readout" aria-hidden="true">ORBIT.SYS // 4 domains · 30 skills</span></div>
       <div class="legend"><div class="lbtns" id="lbtns"></div><div class="lpanel" id="lpanel" aria-live="polite"></div></div>
       <div class="tip" id="tip" aria-hidden="true"></div>
     </div>
@@ -273,7 +336,7 @@ body{transition:background-color .4s,color .4s}
 
 <section class="band about" id="about">
   <div class="wrap sec-h">
-    <h2>Practical operations, powered by modern tools</h2>
+    <div><span class="kick">01 / About</span><h2>Practical operations, powered by modern tools</h2></div>
     <div>
       <p class="lede">Versatile and technology-driven professional with over five years of customer service experience and a diverse background in healthcare, banking, and administrative operations. Skilled in business support, digital productivity, artificial intelligence, data management, graphic design, video editing, and digital content creation.</p>
       <p>Adept at leveraging modern technologies and AI-powered tools to streamline workflows, enhance productivity, and develop creative solutions. A highly adaptable and resourceful professional committed to continuous learning, innovation, and delivering high-quality results in dynamic work environments.</p>
@@ -286,7 +349,7 @@ body{transition:background-color .4s,color .4s}
 <section class="band field" id="expertise">
   <div class="wrap">
     <div class="sec-h">
-      <h2>Core expertise</h2>
+      <div><span class="kick">02 / Expertise</span><h2>Core expertise</h2></div>
       <p class="lede">Four domains that work together: steady operations at the centre, technology and AI to speed them up, creative skills to communicate them, and the professional habits that hold it all together.</p>
     </div>
     <div class="grid4" id="domains"></div>
@@ -296,7 +359,7 @@ body{transition:background-color .4s,color .4s}
 <section class="band" id="experience">
   <div class="wrap">
     <div class="sec-h">
-      <h2>Experience</h2>
+      <div><span class="kick">03 / Experience</span><h2>Experience</h2></div>
       <p class="lede">Seven years of front-line service and healthcare operations, from high-volume transactions to patient flow and clinical support at Inova Fairfax Hospital.</p>
     </div>
     <div class="tl" aria-hidden="true">
@@ -310,7 +373,7 @@ body{transition:background-color .4s,color .4s}
 <section class="band field" id="credentials">
   <div class="wrap">
     <div class="sec-h">
-      <h2>Education &amp; certifications</h2>
+      <div><span class="kick">04 / Credentials</span><h2>Education &amp; certifications</h2></div>
       <p class="lede">Credentials are issued under my full name, Kryztel Alexandra E. Villanueva. Formal business study in progress, backed by seven credentials in AI, bookkeeping, business law, marketing, project risk and mental health first aid. Select any certificate to view it in full.</p>
     </div>
     <div class="gal" id="certs">
@@ -328,7 +391,7 @@ body{transition:background-color .4s,color .4s}
 <section class="band contact" id="contact">
   <div class="wrap row">
     <div>
-      <h2>Let's build something efficient together</h2>
+      <span class="kick">05 / Contact</span><h2>Let's build something efficient together</h2>
       <p>Open to administrative, operations and AI-enabled support roles in the Falls Church and Northern Virginia area, and remote.</p>
     </div>
     <div class="reach">
@@ -407,6 +470,9 @@ const draw=()=>{
   const durs=[48,70,95,130];
   let out=`<defs><radialGradient id="glow"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient></defs>`;
   out+=`<circle cx="${cx}" cy="${cy}" r="${maxR*0.38}" fill="url(#glow)"/>`;
+  {const a=0.75,x2=(Math.cos(a)*maxR).toFixed(1),y2=(Math.sin(a)*maxR).toFixed(1);
+   out+=`<linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="${maxR}" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="var(--cy)" stop-opacity="0"/><stop offset="1" stop-color="var(--cy)" stop-opacity=".24"/></linearGradient>`;
+   out+=`<g transform="translate(${cx} ${cy}) scale(1 ${tilt})"><g class="spin" style="--d:9s"><circle r="${maxR}" fill="none" stroke="none"/><path d="M0 0L${maxR} 0A${maxR} ${maxR} 0 0 1 ${x2} ${y2}Z" fill="url(#sw)"/><line x1="0" y1="0" x2="${x2}" y2="${y2}" stroke="var(--cy)" stroke-opacity=".75" stroke-width="${(1.3/tilt*0.7).toFixed(2)}"/></g></g>`;}
   radii.forEach((r,i)=>{
     const n=domains[i].items.length;
     let dots="";
@@ -472,7 +538,17 @@ dark.addEventListener("change",paint);paint();
 
 /* name builds itself letter by letter */
 const h1=document.querySelector(".hero h1");
-if(!RM){const txt=h1.textContent;let n=0;h1.setAttribute("aria-label",txt);h1.innerHTML=txt.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ")}
+if(!RM){const txt=h1.textContent;let n=0;h1.setAttribute("aria-label",txt);h1.innerHTML=txt.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ");setTimeout(()=>{h1.textContent=txt;h1.removeAttribute("aria-label");h1.classList.add("grad")},n*38+1000)}else h1.classList.add("grad");
+
+/* live local time readout */
+const clock=document.getElementById("clock");
+const fmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+const tick=()=>{clock.textContent="Local time "+fmt.format(new Date())};tick();setInterval(tick,20000);
+
+/* section labels decode themselves when they scroll into view */
+const GL="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/_#";
+const scramble=el=>{const f=el.dataset.t||(el.dataset.t=el.textContent);el.setAttribute("aria-label",f);const t0=performance.now(),D=750;const step=t=>{const p=Math.min(1,(t-t0)/D),k=Math.floor(p*f.length);el.textContent=[...f].map((c,i)=>i<k||c===" "||c==="/"?c:GL[Math.random()*GL.length|0]).join("");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!RM&&"IntersectionObserver" in window){const ko=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ko.unobserve(e.target);setTimeout(()=>scramble(e.target),150)}});for(const k of document.querySelectorAll(".kick"))ko.observe(k)}
 
 /* scroll progress + back to top */
 const prog=document.getElementById("prog"),totop=document.getElementById("totop");
@@ -536,10 +612,11 @@ if(FINE&&!RM){
     b.addEventListener("pointerleave",()=>{b.style.transform=""});
   }
   /* soft cobalt glow trailing the cursor */
-  const glow=document.getElementById("glow");let gx=0,gy=0,tx=0,ty=0,run=false;
-  const loop=()=>{gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;glow.style.transform=`translate(${gx}px,${gy}px)`;run=Math.abs(tx-gx)+Math.abs(ty-gy)>.5;if(run)requestAnimationFrame(loop)};
-  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;glow.classList.add("on");if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
-  document.addEventListener("pointerleave",()=>glow.classList.remove("on"));
+  const glow=document.getElementById("glow"),ring=document.getElementById("cring");let gx=0,gy=0,rx=0,ry=0,tx=0,ty=0,run=false;
+  const loop=()=>{gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;rx+=(tx-rx)*.3;ry+=(ty-ry)*.3;glow.style.transform=`translate(${gx}px,${gy}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;run=Math.abs(tx-gx)+Math.abs(ty-gy)>.5;if(run)requestAnimationFrame(loop)};
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;glow.classList.add("on");ring.classList.add("on");if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+  document.addEventListener("pointerover",e=>{ring.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.bar,[data-s],.mk")))});
+  document.addEventListener("pointerleave",()=>{glow.classList.remove("on");ring.classList.remove("on")});
 }
 }
 </script>
